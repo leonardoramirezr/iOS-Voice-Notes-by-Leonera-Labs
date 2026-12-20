@@ -86,6 +86,9 @@ const notes = [
   'hours = 7.5\nrate = 22\nhours * rate\n* 5\n* 4.33',
   'Lunch 12\n12\n8.5\n15\ntotal = sum(above)\ntotal / 3',
   '2(3 + 4)\n(1 + 2)(3 + 4)\n2pi\n3 x\nx = 2\n3 x\n1/2x\n8 pi / 2 pi',
+  'price = 2,020,000\nprice * 2\n* 1.5\n1,234.5 + 0.5\n12,345,678.9 - 1',
+  '1,000\n2,500\nsum(above)\n[1,000, 2]\n[0,500]\nmax(1, 234)\nmax(1,234)',
+  '1,000,0000\n1234,567\n1,23\n0x1,000\n1.5,000\n1e1,000\n-1,000 + 1',
 ]
 
 // Single expressions, each evaluated on its own.

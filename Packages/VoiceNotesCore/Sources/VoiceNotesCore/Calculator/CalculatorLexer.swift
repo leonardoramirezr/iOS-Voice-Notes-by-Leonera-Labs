@@ -144,6 +144,7 @@ struct CalculatorLexer {
             while let character = current, Self.isDigit(character) {
                 appendCurrent()
             }
+            skipThousandsSeparators()
             if Self.isDecimalMark(current, next: scalar(at: index + 1)) {
                 appendCurrent()
             }
@@ -186,6 +187,20 @@ struct CalculatorLexer {
 
     static func isDigitDot(_ character: Unicode.Scalar) -> Bool {
         isDigit(character) || character == "."
+    }
+
+    /// Reads the thousands groups of an integer part written as `2,020,000`, leaving the commas out of the
+    /// token. Commas count as separators only when the first group has one to three digits and does not
+    /// start with `0`, and every comma is followed by exactly three digits; otherwise they stay list
+    /// separators, so `[0,500]` and `max(1, 234)` keep their meaning. This is an extension of the mathjs
+    /// syntax.
+    private mutating func skipThousandsSeparators() {
+        guard (1...3).contains(token.unicodeScalars.count), token.unicodeScalars.first != "0" else { return }
+        while current == ",", (1...3).allSatisfy({ scalar(at: index + $0).map(Self.isDigit) == true }),
+              scalar(at: index + 4).map(Self.isDigit) != true {
+            index += 1
+            for _ in 0..<3 { appendCurrent() }
+        }
     }
 
     static func isDecimalMark(_ character: Unicode.Scalar?, next: Unicode.Scalar?) -> Bool {

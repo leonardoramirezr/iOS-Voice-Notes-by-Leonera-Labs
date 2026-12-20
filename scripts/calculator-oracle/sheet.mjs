@@ -2,9 +2,18 @@
 // mathjs 15.0.0, the version that site uses. It produces the expected results for the Swift calculator tests.
 // One rule differs from the site, as in the app: `above` is always the last list, so on a line right below a
 // list of numbers it is that list (the site gives the list before it there).
+// The app also reads thousands separators in numbers (`2,020,000`), which mathjs does not: `withoutThousands`
+// removes them first, with the same rule as the Swift lexer.
 import { create, all } from 'mathjs'
 
 const math = create(all)
+
+// One to three digits not starting with 0, then groups of a comma and exactly three digits.
+const thousands = /(?<![\w.$])([1-9]\d{0,2})((?:,\d{3})+)(?!\d)/g
+
+export function withoutThousands (expression) {
+  return expression.replace(thousands, (match, head, groups) => head + groups.replaceAll(',', ''))
+}
 
 export function evaluateSheet (text, locale = 'en-US') {
   const formatNumber = (e) =>
@@ -30,7 +39,7 @@ export function evaluateSheet (text, locale = 'en-US') {
       lastNumberIndex !== undefined && answers[lastNumberIndex] !== undefined
     const expression = continues ? answers[lastNumberIndex] + line : line
     try {
-      const value = math.evaluate(expression, scope)
+      const value = math.evaluate(withoutThousands(expression), scope)
       // The site also shows units; the Swift calculator does not support them.
       if (typeof value === 'number') {
         answers[index] = value

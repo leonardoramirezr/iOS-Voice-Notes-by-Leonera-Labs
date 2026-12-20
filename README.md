@@ -22,6 +22,8 @@ it to Simplenote when you confirm.
   relies on (no JavaScript): operators, percentages (`100 + 10%`), variables and functions (`f(x) = x^2`),
   lists and matrices, `ans`, `above` (the consecutive numbers right above, up to the nearest empty or text line), lines that start with `+ - * /`
   continuing the last result, `#` comments and `!orange`, `!blue`, `!red` or `!green` line highlights.
+  Numbers may also use commas as thousands separators (`2,020,000` is 2020000); write `max(1, 234)` with a
+  space to keep a comma between two numbers as an argument separator.
   Units (`5 in to cm`) and complex numbers are not supported; those lines show no result.
 - **Floating Liquid Glass menu** (iOS 26): Search, Add manually, Add via audio.
 - **Voice commands** powered by [Groq](https://groq.com):

@@ -134,6 +134,15 @@ final class CalculatorFormatterTests: XCTestCase {
         XCTAssertEqual(sheet.lines.map { $0.result.map(formatter.string(for:)) }, ["0.33", "1", "1"])
     }
 
+    func testNumbersCanUseThousandsSeparators() {
+        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"))
+        let sheet = CalculatorSheet(text: "2,020,000\n* 2\n2,020,000 + 1.5\n[1,000, 2]\n[0,500]\nmax(1, 234)\n1234,567")
+        XCTAssertEqual(
+            sheet.lines.map { $0.result.map(formatter.string(for:)) ?? "" },
+            ["2,020,000", "4,040,000", "2,020,001.5", "[1,000, 2]", "[0, 500]", "234", ""]
+        )
+    }
+
     func testSpanishFormattingUsesTheLocaleSeparators() {
         let formatter = CalculatorFormatter(locale: Locale(identifier: "es_MX"), fractionDigits: 6, scientificFractionDigits: 7)
         XCTAssertEqual(formatter.string(for: 1234.5), "1,234.5")
