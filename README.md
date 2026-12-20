@@ -15,6 +15,14 @@ it to Simplenote when you confirm.
   Simplenote sends you. No password or API key is needed.
 - **Notes list** with pinned notes first, search, pin and trash, plus a plain-text editor. The editor's menu
   pins, trashes or copies the note, with or without its title.
+- **Calculator mode**, turned on per note from the editor's menu (saved with the note as the `calculator`
+  system tag, so it syncs): the note switches to a monospaced font and shows the result of each line in a
+  column on the right, live, while you keep editing, like [Notepad Calculator](https://notepadcalculator.com).
+  It uses the same syntax, evaluated by a Swift port of the parts of [mathjs](https://mathjs.org) 15 that site
+  relies on (no JavaScript): operators, percentages (`100 + 10%`), variables and functions (`f(x) = x^2`),
+  lists and matrices, `ans`, `above` (the numbers of the previous block), lines that start with `+ - * /`
+  continuing the last result, `#` comments and `!orange`, `!blue`, `!red` or `!green` line highlights.
+  Units (`5 in to cm`) and complex numbers are not supported; those lines show no result.
 - **Floating Liquid Glass menu** (iOS 26): Search, Add manually, Add via audio.
 - **Voice commands** powered by [Groq](https://groq.com):
   1. Speech is transcribed with Whisper (`whisper-large-v3` by default).
@@ -132,9 +140,9 @@ To run on your own device, set your team in the target's Signing settings (or pa
 | Path | Contents |
 |---|---|
 | `App/` | SwiftUI app: screens, recorder, speech, settings, localization |
-| `Packages/VoiceNotesCore/` | Platform-independent logic: note text, checklists, diff, Groq client, prompts and JSON schemas, edit planning and application, Simplenote login client |
+| `Packages/VoiceNotesCore/` | Platform-independent logic: note text, checklists, diff, Groq client, prompts and JSON schemas, edit planning and application, Simplenote login client, calculator engine |
 | `Packages/VoiceNotesSync/` | Core Data model, `Note` class and the Simperium sync engine |
-| `scripts/` | CI helpers (`ci.py`, `asc.py`, `verify_ipa.py`, `pages_site.py`, `publish-pages.sh`, `check_strings.py`) and their tests |
+| `scripts/` | CI helpers (`ci.py`, `asc.py`, `verify_ipa.py`, `pages_site.py`, `publish-pages.sh`, `check_strings.py`) and their tests; `calculator-oracle/`, which generates the calculator test cases with mathjs |
 
 ### Tests
 
@@ -146,6 +154,16 @@ swift test --package-path Packages/VoiceNotesSync   # macOS only (Simperium bina
 ```
 
 `VoiceNotesCore` builds on Linux too, so its tests run anywhere with a Swift 6 toolchain.
+
+The calculator tests compare the Swift engine with the results of mathjs 15.0.0 (the version Notepad
+Calculator uses) stored in `Packages/VoiceNotesCore/Tests/VoiceNotesCoreTests/Resources/calculator-cases.json`.
+To add cases, edit `scripts/calculator-oracle/generate.mjs` and regenerate the file:
+
+```sh
+cd scripts/calculator-oracle
+npm install
+node generate.mjs ../../Packages/VoiceNotesCore/Tests/VoiceNotesCoreTests/Resources/calculator-cases.json
+```
 
 ## Notes
 

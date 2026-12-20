@@ -171,6 +171,23 @@
         }
       }
     },
+    "editor.calculator" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculator"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculadora"
+          }
+        }
+      }
+    },
     "editor.copyBody" : {
       "extractionState" : "manual",
       "localizations" : {

@@ -58,6 +58,7 @@ enum L10n {
     static var editorMenu: String { String(localized: "editor.menu", defaultValue: "More options") }
     static var editorCopyWithTitle: String { String(localized: "editor.copyWithTitle", defaultValue: "Copy note with title") }
     static var editorCopyBody: String { String(localized: "editor.copyBody", defaultValue: "Copy body without title") }
+    static var editorCalculator: String { String(localized: "editor.calculator", defaultValue: "Calculator") }
     static var settingsTitle: String { String(localized: "settings.title", defaultValue: "Settings") }
     static var settingsGroqKey: String { String(localized: "settings.groqKey", defaultValue: "Groq API key") }
     static var settingsGroqKeyPlaceholder: String { String(localized: "settings.groqKeyPlaceholder", defaultValue: "gsk_…") }

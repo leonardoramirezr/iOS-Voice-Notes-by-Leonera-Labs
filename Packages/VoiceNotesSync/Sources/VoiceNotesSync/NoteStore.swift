@@ -109,6 +109,15 @@ public final class NoteStore {
         note.modificationDate = date
     }
 
+    /// Turns calculator mode on or off for one note. A view setting, like the official app's markdown flag:
+    /// the modification date stays, so the note keeps its place in the list.
+    public func setCalculatorEnabled(_ note: Note, _ enabled: Bool) {
+        guard note.isCalculatorEnabled != enabled else {
+            return
+        }
+        note.systemTags = SystemTags.setting(SystemTags.calculator, enabled, in: note.systemTags)
+    }
+
     /// Removes a note that was never saved (an empty note the user abandoned).
     public func discard(_ note: Note) {
         context.delete(note)

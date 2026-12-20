@@ -13,6 +13,8 @@ final class NoteEditorModel {
 
     var text: String
     private(set) var note: Note?
+    /// Calculator mode of this note: each line shows its result. Kept with the note as a system tag.
+    private(set) var isCalculatorEnabled: Bool
     private let engine: SyncEngine
     private var isDirty = false
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -22,6 +24,7 @@ final class NoteEditorModel {
         self.note = note
         self.engine = engine
         text = note?.content ?? ""
+        isCalculatorEnabled = note?.isCalculatorEnabled ?? false
     }
 
     var title: String {
@@ -77,8 +80,27 @@ final class NoteEditorModel {
             guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 return
             }
-            note = engine.store.insertNote(content: text)
+            let inserted = engine.store.insertNote(content: text)
+            if isCalculatorEnabled {
+                // Turned on before the first save.
+                engine.store.setCalculatorEnabled(inserted, true)
+            }
+            note = inserted
         }
+        engine.save()
+    }
+
+    /// A new note keeps the choice until its first save.
+    func setCalculatorEnabled(_ enabled: Bool) {
+        guard enabled != isCalculatorEnabled else {
+            return
+        }
+        isCalculatorEnabled = enabled
+        save()
+        guard let note else {
+            return
+        }
+        engine.store.setCalculatorEnabled(note, enabled)
         engine.save()
     }
 
@@ -149,6 +171,9 @@ final class NoteEditorModel {
         let remote = note.content ?? ""
         if remote != text {
             text = remote
+        }
+        if note.isCalculatorEnabled != isCalculatorEnabled {
+            isCalculatorEnabled = note.isCalculatorEnabled
         }
         return false
     }
