@@ -17,7 +17,7 @@ it to Simplenote when you confirm.
   pins, trashes or copies the note, with or without its title.
 - **Calculator mode**, turned on per note from the editor's menu (saved with the note as the `calculator`
   system tag, so it syncs): the note switches to a monospaced font and shows the result of each line in a
-  column on the right, live, while you keep editing, like [Notepad Calculator](https://notepadcalculator.com).
+  column on the right (rounded to 2 decimals for display; calculations keep full precision), live, while you keep editing, like [Notepad Calculator](https://notepadcalculator.com).
   It uses the same syntax, evaluated by a Swift port of the parts of [mathjs](https://mathjs.org) 15 that site
   relies on (no JavaScript): operators, percentages (`100 + 10%`), variables and functions (`f(x) = x^2`),
   lists and matrices, `ans`, `above` (the consecutive numbers right above, up to the nearest empty or text line), lines that start with `+ - * /`

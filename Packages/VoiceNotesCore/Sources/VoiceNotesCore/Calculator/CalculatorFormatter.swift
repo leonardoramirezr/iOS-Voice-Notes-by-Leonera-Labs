@@ -1,24 +1,30 @@
 import Foundation
 
-/// Formats results like Notepad Calculator: up to 6 decimals with the locale's separators, and scientific
-/// notation with up to 7 decimals below 0.0001 and above 10^12. Lists are shown as `[1, 2]`.
+/// Formats results with the locale's separators: up to `fractionDigits` decimals (2 in the app), and
+/// scientific notation for numbers above 10^12 and for small ones that would round to 0. Lists are shown as
+/// `[1, 2]`. Only the display is rounded: calculations keep full `Double` precision.
+///
+/// `CalculatorFormatter(fractionDigits: 6, scientificFractionDigits: 7)` formats like Notepad Calculator.
 public final class CalculatorFormatter {
     private let decimal = NumberFormatter()
     private let scientific = NumberFormatter()
+    /// Below this magnitude numbers use scientific notation: 10^-4, or where the decimals would show 0.
+    private let smallLimit: Double
 
-    public init(locale: Locale = .autoupdatingCurrent) {
+    public init(locale: Locale = .autoupdatingCurrent, fractionDigits: Int = 2, scientificFractionDigits: Int? = nil) {
         decimal.locale = locale
         decimal.numberStyle = .decimal
         decimal.usesGroupingSeparator = true
         decimal.minimumFractionDigits = 0
-        decimal.maximumFractionDigits = 6
+        decimal.maximumFractionDigits = fractionDigits
         decimal.roundingMode = .halfUp
         scientific.locale = locale
         scientific.numberStyle = .scientific
         scientific.exponentSymbol = "E"
         scientific.minimumFractionDigits = 0
-        scientific.maximumFractionDigits = 7
+        scientific.maximumFractionDigits = scientificFractionDigits ?? fractionDigits
         scientific.roundingMode = .halfUp
+        smallLimit = max(1e-4, 0.5 * Foundation.pow(10, -Double(fractionDigits)))
     }
 
     public func string(for value: CalculatorValue) -> String {
@@ -48,7 +54,7 @@ public final class CalculatorFormatter {
             return number < 0 ? decimal.minusSign + "∞" : "∞"
         }
         let magnitude = abs(number)
-        let formatter = (magnitude < 1e-4 || magnitude > 1e12) && number != 0 ? scientific : decimal
+        let formatter = (magnitude < smallLimit || magnitude > 1e12) && number != 0 ? scientific : decimal
         return formatter.string(from: NSNumber(value: number)) ?? "\(number)"
     }
 }

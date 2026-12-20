@@ -20,7 +20,7 @@ final class CalculatorOracleTests: XCTestCase {
         )
         let fixture = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
         XCTAssertGreaterThan(fixture.cases.count, 300)
-        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"))
+        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"), fractionDigits: 6, scientificFractionDigits: 7)
         var mismatches: [String] = []
         for testCase in fixture.cases {
             let sheet = CalculatorSheet(text: testCase.text)
@@ -38,7 +38,7 @@ final class CalculatorOracleTests: XCTestCase {
 }
 
 final class CalculatorSheetTests: XCTestCase {
-    private let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"))
+    private let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"), fractionDigits: 6, scientificFractionDigits: 7)
 
     private func results(_ text: String) -> [String] {
         CalculatorSheet(text: text).lines.map { $0.result.map { formatter.string(for: $0) } ?? "" }
@@ -107,7 +107,7 @@ final class CalculatorSheetTests: XCTestCase {
 
 final class CalculatorFormatterTests: XCTestCase {
     func testEnglishFormatting() {
-        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"))
+        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"), fractionDigits: 6, scientificFractionDigits: 7)
         XCTAssertEqual(formatter.string(for: 2_073_600), "2,073,600")
         XCTAssertEqual(formatter.string(for: 52.0 / 12), "4.333333")
         XCTAssertEqual(formatter.string(for: 1e13), "1E13")
@@ -118,10 +118,26 @@ final class CalculatorFormatterTests: XCTestCase {
         XCTAssertEqual(formatter.string(for: .list([.number(4000), .number(600)])), "[4,000, 600]")
     }
 
+    func testTheAppShowsTwoDecimalsButKeepsFullPrecision() {
+        let formatter = CalculatorFormatter(locale: Locale(identifier: "en_US"))
+        XCTAssertEqual(formatter.string(for: 479_869.9568), "479,869.96")
+        XCTAssertEqual(formatter.string(for: 1_450_000), "1,450,000")
+        XCTAssertEqual(formatter.string(for: 0.34), "0.34")
+        XCTAssertEqual(formatter.string(for: 2.0 / 3), "0.67")
+        // Numbers that two decimals would show as 0 use scientific notation.
+        XCTAssertEqual(formatter.string(for: 0.004), "4E-3")
+        XCTAssertEqual(formatter.string(for: 0.005), "0.01")
+        XCTAssertEqual(formatter.string(for: 1e13), "1E13")
+        XCTAssertEqual(formatter.string(for: .list([.number(1.005), .number(29_191.27)])), "[1.01, 29,191.27]")
+        // Only the display is rounded: the next lines use the exact values.
+        let sheet = CalculatorSheet(text: "x = 1 / 3\n* 3\nx * 3")
+        XCTAssertEqual(sheet.lines.map { $0.result.map(formatter.string(for:)) }, ["0.33", "1", "1"])
+    }
+
     func testSpanishFormattingUsesTheLocaleSeparators() {
-        let formatter = CalculatorFormatter(locale: Locale(identifier: "es_MX"))
+        let formatter = CalculatorFormatter(locale: Locale(identifier: "es_MX"), fractionDigits: 6, scientificFractionDigits: 7)
         XCTAssertEqual(formatter.string(for: 1234.5), "1,234.5")
-        let spain = CalculatorFormatter(locale: Locale(identifier: "es_ES"))
+        let spain = CalculatorFormatter(locale: Locale(identifier: "es_ES"), fractionDigits: 6, scientificFractionDigits: 7)
         XCTAssertEqual(spain.string(for: 12345.5), "12.345,5")
     }
 }
