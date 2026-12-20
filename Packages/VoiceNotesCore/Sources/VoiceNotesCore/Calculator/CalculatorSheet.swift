@@ -6,7 +6,9 @@ import Foundation
 /// - Every line is evaluated as a mathjs expression; lines that fail (plain text) show nothing.
 /// - Variables assigned on a line (`price = 20`) can be used on the lines below.
 /// - A line that starts with `+`, `-`, `*` or `/` continues from the last result: `* 5`.
-/// - `ans` is the last result and `above` the previous list of consecutive numeric results.
+/// - `ans` is the last result and `above` the list of consecutive numeric results right above the line, up to
+///   the nearest empty or text line. Notepad Calculator differs here: on a line right below such a list it
+///   gives the list before that one.
 /// - `#` starts a comment; a comment that ends in `!orange`, `!blue`, `!red` or `!green` highlights the line.
 public struct CalculatorSheet: Sendable, Equatable {
     public enum Highlight: String, Sendable, CaseIterable {
@@ -41,9 +43,8 @@ public struct CalculatorSheet: Sendable, Equatable {
         var lastNumberIndex: Int?
 
         for (index, source) in Self.split(text).enumerated() {
-            if isInList && lists.count > 1 {
-                interpreter.variables["above"] = .list(lists[lists.count - 2])
-            } else if let last = lists.last {
+            // The list being built when the line is right below it, or else the last one.
+            if let last = lists.last {
                 interpreter.variables["above"] = .list(last)
             }
             var answer: CalculatorValue?

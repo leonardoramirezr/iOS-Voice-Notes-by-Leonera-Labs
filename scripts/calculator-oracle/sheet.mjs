@@ -1,5 +1,7 @@
 // Notepad Calculator's line evaluation (function `CS` in the bundle of notepadcalculator.com) on top of
 // mathjs 15.0.0, the version that site uses. It produces the expected results for the Swift calculator tests.
+// One rule differs from the site, as in the app: `above` is always the last list, so on a line right below a
+// list of numbers it is that list (the site gives the list before it there).
 import { create, all } from 'mathjs'
 
 const math = create(all)
@@ -19,8 +21,7 @@ export function evaluateSheet (text, locale = 'en-US') {
   let lastNumberIndex
   for (const line of lines) {
     index++
-    if (inList && lists.length > 1) scope.above = lists[lists.length - 2]
-    else if (lists.length > 0) scope.above = lists[lists.length - 1]
+    if (lists.length > 0) scope.above = lists[lists.length - 1]
     if (line.length === 0) {
       inList = false
       continue

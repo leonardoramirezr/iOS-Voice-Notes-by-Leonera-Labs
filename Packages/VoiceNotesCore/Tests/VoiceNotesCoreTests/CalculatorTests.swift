@@ -55,8 +55,12 @@ final class CalculatorSheetTests: XCTestCase {
         XCTAssertEqual(results("* 5"), [""])
     }
 
-    func testAboveIsThePreviousListOfConsecutiveNumbers() {
-        XCTAssertEqual(results("1\n2\n\n3\n4\nsum(above)\n\nsum(above)"), ["1", "2", "", "3", "4", "3", "", "10"])
+    func testAboveIsTheListOfConsecutiveNumbersUpToAnEmptyOrTextLine() {
+        XCTAssertEqual(results("1\n2\n\n3\n4\nsum(above)\n\nsum(above)"), ["1", "2", "", "3", "4", "7", "", "14"])
+        XCTAssertEqual(
+            results("rate = 34%\n\nbase = 1000\nbonus = 200\nabove\nsum(above)\nTotal\nabove"),
+            ["0.34", "", "1,000", "200", "[1,000, 200]", "1,200", "", "[1,200]"]
+        )
     }
 
     func testWindowsLineEndingsAreIgnored() {

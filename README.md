@@ -20,7 +20,7 @@ it to Simplenote when you confirm.
   column on the right, live, while you keep editing, like [Notepad Calculator](https://notepadcalculator.com).
   It uses the same syntax, evaluated by a Swift port of the parts of [mathjs](https://mathjs.org) 15 that site
   relies on (no JavaScript): operators, percentages (`100 + 10%`), variables and functions (`f(x) = x^2`),
-  lists and matrices, `ans`, `above` (the numbers of the previous block), lines that start with `+ - * /`
+  lists and matrices, `ans`, `above` (the consecutive numbers right above, up to the nearest empty or text line), lines that start with `+ - * /`
   continuing the last result, `#` comments and `!orange`, `!blue`, `!red` or `!green` line highlights.
   Units (`5 in to cm`) and complex numbers are not supported; those lines show no result.
 - **Floating Liquid Glass menu** (iOS 26): Search, Add manually, Add via audio.
