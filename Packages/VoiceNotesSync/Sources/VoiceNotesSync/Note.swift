@@ -63,6 +63,10 @@ public class Note: SPManagedObject {
         SystemTags.contains(SystemTags.pinned, in: systemTags)
     }
 
+    public var isCalculatorEnabled: Bool {
+        SystemTags.contains(SystemTags.calculator, in: systemTags)
+    }
+
     public var title: String {
         NoteText.title(of: content ?? "")
     }

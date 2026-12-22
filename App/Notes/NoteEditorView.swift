@@ -15,17 +15,15 @@ struct NoteEditorView: View {
     @State private var voice: VoiceCommandModel?
     @State private var showVoiceReview = false
     @FocusState private var isFocused: Bool
+    /// Focus of the calculator editor, which is a UIKit view outside `@FocusState`.
+    @State private var isCalculatorFocused = false
 
     init(note: Note?, engine: SyncEngine) {
         _model = State(initialValue: NoteEditorModel(note: note, engine: engine))
     }
 
     var body: some View {
-        TextEditor(text: $model.text)
-            .font(.body)
-            .focused($isFocused)
-            .padding(.horizontal, 12)
-            .scrollDismissesKeyboard(.interactively)
+        editor
             .navigationTitle(model.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -47,6 +45,10 @@ struct NoteEditorView: View {
                             }
                             Divider()
                         }
+                        Toggle(isOn: Binding(get: { model.isCalculatorEnabled }, set: setCalculatorEnabled)) {
+                            Label(L10n.editorCalculator, systemImage: "plus.forwardslash.minus")
+                        }
+                        Divider()
                         Button {
                             copyNote(includingTitle: true)
                         } label: {
@@ -134,6 +136,38 @@ struct NoteEditorView: View {
             }
     }
 
+    /// The plain editor, or in calculator mode a monospaced editor with live line results.
+    @ViewBuilder
+    private var editor: some View {
+        if model.isCalculatorEnabled {
+            CalculatorTextEditor(text: $model.text, isFocused: $isCalculatorFocused)
+        } else {
+            TextEditor(text: $model.text)
+                .font(.body)
+                .focused($isFocused)
+                .padding(.horizontal, 12)
+                .scrollDismissesKeyboard(.interactively)
+        }
+    }
+
+    /// Switches the editor and keeps the keyboard up when it was.
+    private func setCalculatorEnabled(_ enabled: Bool) {
+        let wasEditing = isFocused || isCalculatorFocused
+        isFocused = false
+        isCalculatorFocused = false
+        model.setCalculatorEnabled(enabled)
+        guard wasEditing else {
+            return
+        }
+        Task { @MainActor in
+            if enabled {
+                isCalculatorFocused = true
+            } else {
+                isFocused = true
+            }
+        }
+    }
+
     // MARK: - Copy
 
     /// Copies the text on screen, including unsaved edits, without the whitespace at either end.
@@ -149,6 +183,7 @@ struct NoteEditorView: View {
             return
         }
         isFocused = false
+        isCalculatorFocused = false
         let command = VoiceCommandModel(app: app, focusedNote: target)
         withAnimation(.bouncy) {
             voice = command

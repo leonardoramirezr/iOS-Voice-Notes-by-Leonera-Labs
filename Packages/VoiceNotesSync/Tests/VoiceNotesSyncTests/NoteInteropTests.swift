@@ -90,6 +90,19 @@ final class NoteInteropTests: XCTestCase {
         XCTAssertTrue(NoteStore.listPredicate(pinned: false).evaluate(with: missing))
     }
 
+    func testCalculatorModeKeepsOtherTagsAndModificationDate() throws {
+        let note = engine.store.insertNote(content: "1 + 1")
+        note.systemTags = SystemTags.encode(["pinned", "markdown"])
+        let modified = try XCTUnwrap(note.modificationDate)
+        engine.store.setCalculatorEnabled(note, true)
+        XCTAssertTrue(note.isCalculatorEnabled)
+        XCTAssertEqual(SystemTags.decode(note.systemTags), ["pinned", "markdown", "calculator"])
+        XCTAssertEqual(note.modificationDate, modified)
+        engine.store.setCalculatorEnabled(note, false)
+        XCTAssertFalse(note.isCalculatorEnabled)
+        XCTAssertEqual(SystemTags.decode(note.systemTags), ["pinned", "markdown"])
+    }
+
     func testDelegateAdapterRespondsToEveryCallback() {
         let adapter = SimperiumDelegateAdapter()
         for selector in [

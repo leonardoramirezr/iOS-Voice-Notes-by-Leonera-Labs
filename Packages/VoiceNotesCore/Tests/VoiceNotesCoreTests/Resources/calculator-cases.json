@@ -1,0 +1,3121 @@
+{
+ "generator": "scripts/calculator-oracle",
+ "mathjs": "15.0.0",
+ "cases": [
+  {
+   "text": "Notepad meet Calculator\n-----------------------\n\n - mix text with sums\n - a sane way to do multi-step calculations\n\nExamples\n--------\n\nEdit these, or delete them all and start from scratch...\n\n# Example 1: Time\n\nHow many weeks in a month?\n  52 / 12\n\nHow many weekdays in a month?\n  * 5\n\n# Example 2: Monitor specs (demonstrates variables)\n\nUse variables to represent full HD resolution:\n  horizontal = 1920\n  vertical = 1080\n\nCalculate total pixels:\n  pixels = horizontal * vertical\n\nBasic trigonometry to figure out the pixel density:\n  inches = 23\n  dpi = sqrt(horizontal^2 + vertical^2) / inches\n\n# Example 3: Accounting (demonstrates lists)\n\nThis example demonstrates the use of lists, let's create a list of income sources:\n  4000 # salary\n  600 # investment income\n\nYou can refer to the previous list of consecutive numbers using a special variable called above:\n  income = above\n  sum(income)\n\nNow let's create a list of expenses:\n  1500 # rent\n  350 # utility bills\n  210 # council tax\n  400 # groceries\n  300 # meals out\n  600 # travel and other spending\n\nexpenses = above\nsum(expenses)\n\namountSaved = sum(income) - sum(expenses)\nfractionSaved = amountSaved / sum(income)",
+   "results": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "4.333333",
+    "",
+    "",
+    "21.666667",
+    "",
+    "",
+    "",
+    "",
+    "1,920",
+    "1,080",
+    "",
+    "",
+    "2,073,600",
+    "",
+    "",
+    "23",
+    "95.778573",
+    "",
+    "",
+    "",
+    "",
+    "4,000",
+    "600",
+    "",
+    "",
+    "[4,000, 600]",
+    "4,600",
+    "",
+    "",
+    "1,500",
+    "350",
+    "210",
+    "400",
+    "300",
+    "600",
+    "",
+    "[1,500, 350, 210, 400, 300, 600]",
+    "3,360",
+    "",
+    "1,240",
+    "0.269565"
+   ]
+  },
+  {
+   "text": "Groceries\n- milk 2\n\n10\n20\n30\nsum(above)\nmean(above)\n* 2\nans / 4",
+   "results": [
+    "",
+    "",
+    "",
+    "10",
+    "20",
+    "30",
+    "60",
+    "30",
+    "60",
+    "15"
+   ]
+  },
+  {
+   "text": "1\n2\nsum(above)\n\n3\n4\nsum(above)\nabove",
+   "results": [
+    "1",
+    "2",
+    "3",
+    "",
+    "3",
+    "4",
+    "7",
+    "[3, 4, 7]"
+   ]
+  },
+  {
+   "text": "5\n  + 3\n  - 1\n  * 2\n  / 7\ntext line\n  * 10",
+   "results": [
+    "5",
+    "8",
+    "7",
+    "14",
+    "2",
+    "",
+    "20"
+   ]
+  },
+  {
+   "text": "-5\n- 3\n-0\n+ 0",
+   "results": [
+    "-5",
+    "-8",
+    "-8",
+    "-8"
+   ]
+  },
+  {
+   "text": "x = 3\ny = x^2 + 1\nf(t) = t * x\nf(2)\nf(y)\nx = 10\nf(2)",
+   "results": [
+    "3",
+    "10",
+    "",
+    "6",
+    "30",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "text": "a = [1, 2, 3]\na[2]\na[end]\na[2] = 7\na\na[5] = 1\na",
+   "results": [
+    "[1, 2, 3]",
+    "2",
+    "3",
+    "7",
+    "[1, 7, 3]",
+    "1",
+    "[1, 7, 3, 0, 1]"
+   ]
+  },
+  {
+   "text": "m = [[1, 2], [3, 4]]\nm[1, :]\nm[:, 2]\nm * m\ninv(m)\ndet(m)\nm'",
+   "results": [
+    "[[1, 2], [3, 4]]",
+    "[1, 2]",
+    "[2, 4]",
+    "[[7, 10], [15, 22]]",
+    "[[-2, 1], [1.5, -0.5]]",
+    "-2",
+    "[[1, 3], [2, 4]]"
+   ]
+  },
+  {
+   "text": "100\n10%\n100 + 10%\n200 - 25%\n50 * 10%\n10% + 5",
+   "results": [
+    "100",
+    "0.1",
+    "110",
+    "150",
+    "5",
+    "0"
+   ]
+  },
+  {
+   "text": "price = 1200 # laptop\ntax = 16%\ntotal = price + price * tax\ntotal / 12 # monthly",
+   "results": [
+    "1,200",
+    "0.16",
+    "1,392",
+    "116"
+   ]
+  },
+  {
+   "text": "# Header !orange\nvalue = 4 # note !green\n2 ^ 10\n1e13\n0.00001\n123456.7891234",
+   "results": [
+    "",
+    "4",
+    "1,024",
+    "1E13",
+    "1E-5",
+    "123,456.789123"
+   ]
+  },
+  {
+   "text": "NaN\nInfinity\n-Infinity\n1/0\n0/0\n2 * NaN",
+   "results": [
+    "NaN",
+    "∞",
+    "NaN",
+    "∞",
+    "NaN",
+    "NaN"
+   ]
+  },
+  {
+   "text": "r = 10:13\nsum(r)\nr .^ 2\nsize(r)",
+   "results": [
+    "[10, 11, 12, 13]",
+    "46",
+    "[100, 121, 144, 169]",
+    "[4]"
+   ]
+  },
+  {
+   "text": "true\n5 > 3\n5 > 3 ? 10 : 20\nnot true\n1 < 2 < 3",
+   "results": [
+    "",
+    "",
+    "10",
+    "",
+    ""
+   ]
+  },
+  {
+   "text": "x = 5; x + 1\nx\nans",
+   "results": [
+    "",
+    "5",
+    "5"
+   ]
+  },
+  {
+   "text": "3\n4\n\nabove\nsum(above) # the list before",
+   "results": [
+    "3",
+    "4",
+    "",
+    "[3, 4]",
+    "7"
+   ]
+  },
+  {
+   "text": "\t5\n  6\n\t+ 1",
+   "results": [
+    "5",
+    "6",
+    "1"
+   ]
+  },
+  {
+   "text": "precio = 1500\ncantidad = 3\nprecio * cantidad\n* 1.16",
+   "results": [
+    "1,500",
+    "3",
+    "4,500",
+    "5,220"
+   ]
+  },
+  {
+   "text": "f(x, y) = x + y\nf(1)\nf(1, 2)\ng(n) = n <= 1 ? 1 : n * g(n - 1)\ng(5)",
+   "results": [
+    "",
+    "",
+    "3",
+    "",
+    "120"
+   ]
+  },
+  {
+   "text": "hours = 7.5\nrate = 22\nhours * rate\n* 5\n* 4.33",
+   "results": [
+    "7.5",
+    "22",
+    "165",
+    "825",
+    "3,572.25"
+   ]
+  },
+  {
+   "text": "Lunch 12\n12\n8.5\n15\ntotal = sum(above)\ntotal / 3",
+   "results": [
+    "",
+    "12",
+    "8.5",
+    "15",
+    "35.5",
+    "11.833333"
+   ]
+  },
+  {
+   "text": "2(3 + 4)\n(1 + 2)(3 + 4)\n2pi\n3 x\nx = 2\n3 x\n1/2x\n8 pi / 2 pi",
+   "results": [
+    "14",
+    "21",
+    "6.283185",
+    "",
+    "2",
+    "6",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "text": "price = 2,020,000\nprice * 2\n* 1.5\n1,234.5 + 0.5\n12,345,678.9 - 1",
+   "results": [
+    "2,020,000",
+    "4,040,000",
+    "6,060,000",
+    "1,235",
+    "12,345,677.9"
+   ]
+  },
+  {
+   "text": "1,000\n2,500\nsum(above)\n[1,000, 2]\n[0,500]\nmax(1, 234)\nmax(1,234)",
+   "results": [
+    "1,000",
+    "2,500",
+    "3,500",
+    "[1,000, 2]",
+    "[0, 500]",
+    "234",
+    "1,234"
+   ]
+  },
+  {
+   "text": "1,000,0000\n1234,567\n1,23\n0x1,000\n1.5,000\n1e1,000\n-1,000 + 1",
+   "results": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "-999"
+   ]
+  },
+  {
+   "text": "1 + 2",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "7 - 10",
+   "results": [
+    "-3"
+   ]
+  },
+  {
+   "text": "6 * 7",
+   "results": [
+    "42"
+   ]
+  },
+  {
+   "text": "22 / 7",
+   "results": [
+    "3.142857"
+   ]
+  },
+  {
+   "text": "2 ^ 10",
+   "results": [
+    "1,024"
+   ]
+  },
+  {
+   "text": "2 ^ -2",
+   "results": [
+    "0.25"
+   ]
+  },
+  {
+   "text": "-2 ^ 2",
+   "results": [
+    "-4"
+   ]
+  },
+  {
+   "text": "2 ^ 3 ^ 2",
+   "results": [
+    "512"
+   ]
+  },
+  {
+   "text": "(-2) ^ 2",
+   "results": [
+    "4"
+   ]
+  },
+  {
+   "text": "(-8) ^ (1/3)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "10 mod 3",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "-5 % 3",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "5 mod -3",
+   "results": [
+    "-1"
+   ]
+  },
+  {
+   "text": "7 mod 0",
+   "results": [
+    "7"
+   ]
+  },
+  {
+   "text": "3 mod 0.5",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "5.5 % 2",
+   "results": [
+    "1.5"
+   ]
+  },
+  {
+   "text": "10%",
+   "results": [
+    "0.1"
+   ]
+  },
+  {
+   "text": "25% * 80",
+   "results": [
+    "20"
+   ]
+  },
+  {
+   "text": "1.5e3",
+   "results": [
+    "1,500"
+   ]
+  },
+  {
+   "text": "4.5E-3",
+   "results": [
+    "0.0045"
+   ]
+  },
+  {
+   "text": ".5",
+   "results": [
+    "0.5"
+   ]
+  },
+  {
+   "text": "1.",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "0x1F",
+   "results": [
+    "31"
+   ]
+  },
+  {
+   "text": "0b101",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "0o17",
+   "results": [
+    "15"
+   ]
+  },
+  {
+   "text": "0xff.8",
+   "results": [
+    "255.5"
+   ]
+  },
+  {
+   "text": "1_000",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1,000",
+   "results": [
+    "1,000"
+   ]
+  },
+  {
+   "text": "1 000",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "3!",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "0!",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "2.5!",
+   "results": [
+    "3.323351"
+   ]
+  },
+  {
+   "text": "(-1)!",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "3!!",
+   "results": [
+    "720"
+   ]
+  },
+  {
+   "text": "-3!",
+   "results": [
+    "-6"
+   ]
+  },
+  {
+   "text": "2^3!",
+   "results": [
+    "64"
+   ]
+  },
+  {
+   "text": "5 ! + 1",
+   "results": [
+    "121"
+   ]
+  },
+  {
+   "text": "sqrt(16)",
+   "results": [
+    "4"
+   ]
+  },
+  {
+   "text": "sqrt(2)",
+   "results": [
+    "1.414214"
+   ]
+  },
+  {
+   "text": "sqrt(-4)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "cbrt(27)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "cbrt(-8)",
+   "results": [
+    "-2"
+   ]
+  },
+  {
+   "text": "abs(-3.5)",
+   "results": [
+    "3.5"
+   ]
+  },
+  {
+   "text": "exp(1)",
+   "results": [
+    "2.718282"
+   ]
+  },
+  {
+   "text": "expm1(1e-10)",
+   "results": [
+    "1E-10"
+   ]
+  },
+  {
+   "text": "log(100)",
+   "results": [
+    "4.60517"
+   ]
+  },
+  {
+   "text": "log(100, 10)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "log(8, 2)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "log(-1)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "log(0)",
+   "results": [
+    "-∞"
+   ]
+  },
+  {
+   "text": "log10(1000)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "log2(1024)",
+   "results": [
+    "10"
+   ]
+  },
+  {
+   "text": "log1p(1)",
+   "results": [
+    "0.693147"
+   ]
+  },
+  {
+   "text": "sign(-3)",
+   "results": [
+    "-1"
+   ]
+  },
+  {
+   "text": "sign(0)",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "square(9)",
+   "results": [
+    "81"
+   ]
+  },
+  {
+   "text": "cube(3)",
+   "results": [
+    "27"
+   ]
+  },
+  {
+   "text": "round(2.5)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "round(-2.5)",
+   "results": [
+    "-3"
+   ]
+  },
+  {
+   "text": "round(1.005, 2)",
+   "results": [
+    "1.01"
+   ]
+  },
+  {
+   "text": "round(3.14159, 3)",
+   "results": [
+    "3.142"
+   ]
+  },
+  {
+   "text": "round(-0.1)",
+   "results": [
+    "-0"
+   ]
+  },
+  {
+   "text": "round(0.1 * 3, 15)",
+   "results": [
+    "0.3"
+   ]
+  },
+  {
+   "text": "floor(-2.5)",
+   "results": [
+    "-3"
+   ]
+  },
+  {
+   "text": "floor(0.1 * 3 * 10)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "ceil(2.1)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "ceil(1.0000000000001)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "floor(1.23456, 2)",
+   "results": [
+    "1.23"
+   ]
+  },
+  {
+   "text": "ceil(1.23456, 2)",
+   "results": [
+    "1.24"
+   ]
+  },
+  {
+   "text": "fix(-2.7)",
+   "results": [
+    "-2"
+   ]
+  },
+  {
+   "text": "fix(2.7)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "fix(-2.789, 1)",
+   "results": [
+    "-2.7"
+   ]
+  },
+  {
+   "text": "round(2.5, 16)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "round(2.5, 1.5)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sin(pi)",
+   "results": [
+    "1.2246468E-16"
+   ]
+  },
+  {
+   "text": "cos(pi)",
+   "results": [
+    "-1"
+   ]
+  },
+  {
+   "text": "tan(pi / 4)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "sin(pi / 6)",
+   "results": [
+    "0.5"
+   ]
+  },
+  {
+   "text": "asin(1)",
+   "results": [
+    "1.570796"
+   ]
+  },
+  {
+   "text": "asin(2)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "acos(0.5)",
+   "results": [
+    "1.047198"
+   ]
+  },
+  {
+   "text": "atan(1)",
+   "results": [
+    "0.785398"
+   ]
+  },
+  {
+   "text": "atan2(1, 1)",
+   "results": [
+    "0.785398"
+   ]
+  },
+  {
+   "text": "sec(0)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "csc(1)",
+   "results": [
+    "1.188395"
+   ]
+  },
+  {
+   "text": "cot(1)",
+   "results": [
+    "0.642093"
+   ]
+  },
+  {
+   "text": "asec(2)",
+   "results": [
+    "1.047198"
+   ]
+  },
+  {
+   "text": "acsc(2)",
+   "results": [
+    "0.523599"
+   ]
+  },
+  {
+   "text": "acot(0)",
+   "results": [
+    "1.570796"
+   ]
+  },
+  {
+   "text": "sinh(1)",
+   "results": [
+    "1.175201"
+   ]
+  },
+  {
+   "text": "cosh(1)",
+   "results": [
+    "1.543081"
+   ]
+  },
+  {
+   "text": "tanh(1)",
+   "results": [
+    "0.761594"
+   ]
+  },
+  {
+   "text": "sech(1)",
+   "results": [
+    "0.648054"
+   ]
+  },
+  {
+   "text": "csch(1)",
+   "results": [
+    "0.850918"
+   ]
+  },
+  {
+   "text": "coth(1)",
+   "results": [
+    "1.313035"
+   ]
+  },
+  {
+   "text": "asinh(1)",
+   "results": [
+    "0.881374"
+   ]
+  },
+  {
+   "text": "acosh(2)",
+   "results": [
+    "1.316958"
+   ]
+  },
+  {
+   "text": "acosh(0.5)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "atanh(0.5)",
+   "results": [
+    "0.549306"
+   ]
+  },
+  {
+   "text": "asech(0.5)",
+   "results": [
+    "1.316958"
+   ]
+  },
+  {
+   "text": "acsch(1)",
+   "results": [
+    "0.881374"
+   ]
+  },
+  {
+   "text": "acoth(2)",
+   "results": [
+    "0.549306"
+   ]
+  },
+  {
+   "text": "acoth(0.5)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "gamma(0.5)",
+   "results": [
+    "1.772454"
+   ]
+  },
+  {
+   "text": "gamma(5)",
+   "results": [
+    "24"
+   ]
+  },
+  {
+   "text": "gamma(-1.5)",
+   "results": [
+    "2.363272"
+   ]
+  },
+  {
+   "text": "factorial(170)",
+   "results": [
+    "7.2574156E306"
+   ]
+  },
+  {
+   "text": "factorial(171)",
+   "results": [
+    "∞"
+   ]
+  },
+  {
+   "text": "factorial(20)",
+   "results": [
+    "2.432902E18"
+   ]
+  },
+  {
+   "text": "combinations(10, 3)",
+   "results": [
+    "120"
+   ]
+  },
+  {
+   "text": "combinations(5.5, 2)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "permutations(5)",
+   "results": [
+    "120"
+   ]
+  },
+  {
+   "text": "permutations(5, 2)",
+   "results": [
+    "20"
+   ]
+  },
+  {
+   "text": "permutations(5, 6)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "gcd(12, 18)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "gcd(12, 18, 8)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "gcd([12, 18])",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "gcd(2.5, 5)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "lcm(4, 6)",
+   "results": [
+    "12"
+   ]
+  },
+  {
+   "text": "lcm(4, 6, 10)",
+   "results": [
+    "60"
+   ]
+  },
+  {
+   "text": "hypot(3, 4)",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "hypot([3, 4])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "hypot(3, 4, 12)",
+   "results": [
+    "13"
+   ]
+  },
+  {
+   "text": "nthRoot(27, 3)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "nthRoot(-8, 3)",
+   "results": [
+    "-2"
+   ]
+  },
+  {
+   "text": "nthRoot(-8, 2)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "nthRoot(16)",
+   "results": [
+    "4"
+   ]
+  },
+  {
+   "text": "nthRoot(16, -2)",
+   "results": [
+    "0.25"
+   ]
+  },
+  {
+   "text": "isPrime(7)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "pi",
+   "results": [
+    "3.141593"
+   ]
+  },
+  {
+   "text": "PI",
+   "results": [
+    "3.141593"
+   ]
+  },
+  {
+   "text": "e",
+   "results": [
+    "2.718282"
+   ]
+  },
+  {
+   "text": "E",
+   "results": [
+    "2.718282"
+   ]
+  },
+  {
+   "text": "tau",
+   "results": [
+    "6.283185"
+   ]
+  },
+  {
+   "text": "phi",
+   "results": [
+    "1.618034"
+   ]
+  },
+  {
+   "text": "LN2",
+   "results": [
+    "0.693147"
+   ]
+  },
+  {
+   "text": "LN10",
+   "results": [
+    "2.302585"
+   ]
+  },
+  {
+   "text": "LOG2E",
+   "results": [
+    "1.442695"
+   ]
+  },
+  {
+   "text": "LOG10E",
+   "results": [
+    "0.434294"
+   ]
+  },
+  {
+   "text": "SQRT1_2",
+   "results": [
+    "0.707107"
+   ]
+  },
+  {
+   "text": "SQRT2",
+   "results": [
+    "1.414214"
+   ]
+  },
+  {
+   "text": "Infinity",
+   "results": [
+    "∞"
+   ]
+  },
+  {
+   "text": "NaN",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "true + 1",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "true",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "null",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "null ?? 5",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "3 ?? 5",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "false and undefinedName ? 1 : 2",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "0 & undefinedName",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "5 & 3",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "5 | 3",
+   "results": [
+    "7"
+   ]
+  },
+  {
+   "text": "5 ^| 3",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "~5",
+   "results": [
+    "-6"
+   ]
+  },
+  {
+   "text": "1 << 3",
+   "results": [
+    "8"
+   ]
+  },
+  {
+   "text": "-16 >> 2",
+   "results": [
+    "-4"
+   ]
+  },
+  {
+   "text": "-16 >>> 2",
+   "results": [
+    "1,073,741,820"
+   ]
+  },
+  {
+   "text": "2.5 & 1",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "0.1 + 0.2",
+   "results": [
+    "0.3"
+   ]
+  },
+  {
+   "text": "0.1 + 0.2 == 0.3",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1/3",
+   "results": [
+    "0.333333"
+   ]
+  },
+  {
+   "text": "2/3",
+   "results": [
+    "0.666667"
+   ]
+  },
+  {
+   "text": "1e21",
+   "results": [
+    "1E21"
+   ]
+  },
+  {
+   "text": "1e400",
+   "results": [
+    "∞"
+   ]
+  },
+  {
+   "text": "-1e400",
+   "results": [
+    "-∞"
+   ]
+  },
+  {
+   "text": "1234567890123",
+   "results": [
+    "1.2345679E12"
+   ]
+  },
+  {
+   "text": "999999999999.9999",
+   "results": [
+    "999,999,999,999.9999"
+   ]
+  },
+  {
+   "text": "100000000000.5",
+   "results": [
+    "100,000,000,000.5"
+   ]
+  },
+  {
+   "text": "0.0001",
+   "results": [
+    "0.0001"
+   ]
+  },
+  {
+   "text": "0.00009999",
+   "results": [
+    "9.999E-5"
+   ]
+  },
+  {
+   "text": "-1234.5678",
+   "results": [
+    "-1,234.5678"
+   ]
+  },
+  {
+   "text": "123456789.123456789",
+   "results": [
+    "123,456,789.123457"
+   ]
+  },
+  {
+   "text": "999999.9999999",
+   "results": [
+    "1,000,000"
+   ]
+  },
+  {
+   "text": "1.0000005",
+   "results": [
+    "1.000001"
+   ]
+  },
+  {
+   "text": "0.0078125",
+   "results": [
+    "0.007813"
+   ]
+  },
+  {
+   "text": "-0.0000001234",
+   "results": [
+    "-1.234E-7"
+   ]
+  },
+  {
+   "text": "2 > 1",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "compare(1, 2)",
+   "results": [
+    "-1"
+   ]
+  },
+  {
+   "text": "compare(2, 2)",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "equal(1, 1)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2, 3]",
+   "results": [
+    "[1, 2, 3]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]]",
+   "results": [
+    "[[1, 2], [3, 4]]"
+   ]
+  },
+  {
+   "text": "[1, [2, 3]]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[[1, 2], [3]]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2,]",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "[]",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "[1, 2; 3, 4]",
+   "results": [
+    "[[1, 2], [3, 4]]"
+   ]
+  },
+  {
+   "text": "[1, 2] + 1",
+   "results": [
+    "[2, 3]"
+   ]
+  },
+  {
+   "text": "[1, 2] + [3, 4]",
+   "results": [
+    "[4, 6]"
+   ]
+  },
+  {
+   "text": "[1, 2] + [1, 2, 3]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] + [10, 20]",
+   "results": [
+    "[[11, 22], [13, 24]]"
+   ]
+  },
+  {
+   "text": "[[1], [2]] + [10, 20]",
+   "results": [
+    "[[11, 21], [12, 22]]"
+   ]
+  },
+  {
+   "text": "[1, 2] * 2",
+   "results": [
+    "[2, 4]"
+   ]
+  },
+  {
+   "text": "[1, 2] * [3, 4]",
+   "results": [
+    "11"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] * [[1], [1]]",
+   "results": [
+    "[[3], [7]]"
+   ]
+  },
+  {
+   "text": "[1, 2] * [[1, 2], [3, 4]]",
+   "results": [
+    "[7, 10]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] * [1, 1]",
+   "results": [
+    "[3, 7]"
+   ]
+  },
+  {
+   "text": "[1, 2] / 2",
+   "results": [
+    "[0.5, 1]"
+   ]
+  },
+  {
+   "text": "2 / [1, 2]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] / [[1, 2], [3, 4]]",
+   "results": [
+    "[[1, 0], [0, 1]]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] ^ 2",
+   "results": [
+    "[[7, 10], [15, 22]]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]] ^ -1",
+   "results": [
+    "[[-2, 1], [1.5, -0.5]]"
+   ]
+  },
+  {
+   "text": "[1, 2] ^ 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2] .^ 2",
+   "results": [
+    "[1, 4]"
+   ]
+  },
+  {
+   "text": "2 .^ [1, 2]",
+   "results": [
+    "[2, 4]"
+   ]
+  },
+  {
+   "text": "[1, 2] .* [3, 4]",
+   "results": [
+    "[3, 8]"
+   ]
+  },
+  {
+   "text": "[1, 2] ./ [4, 8]",
+   "results": [
+    "[0.25, 0.25]"
+   ]
+  },
+  {
+   "text": "-[1, 2]",
+   "results": [
+    "[-1, -2]"
+   ]
+  },
+  {
+   "text": "[true, false] + 1",
+   "results": [
+    "[2, 1]"
+   ]
+  },
+  {
+   "text": "[1, 2] < 2",
+   "results": [
+    "[true, false]"
+   ]
+  },
+  {
+   "text": "[1, 2] == [1, 3]",
+   "results": [
+    "[true, false]"
+   ]
+  },
+  {
+   "text": "[5, 7] % 3",
+   "results": [
+    "[2, 1]"
+   ]
+  },
+  {
+   "text": "mod([5, 7], 3)",
+   "results": [
+    "[2, 1]"
+   ]
+  },
+  {
+   "text": "[1, 2]'",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]]'",
+   "results": [
+    "[[1, 3], [2, 4]]"
+   ]
+  },
+  {
+   "text": "[1, 2, 3][2]",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "[1, 2, 3][end]",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "[1, 2, 3][[1, 3]]",
+   "results": [
+    "[1, 3]"
+   ]
+  },
+  {
+   "text": "[1, 2, 3][2:3]",
+   "results": [
+    "[2, 3]"
+   ]
+  },
+  {
+   "text": "[1, 2, 3][0]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2, 3][4]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2, 3][1.5]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]][2, 1]",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]][1, :]",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]][:, 2]",
+   "results": [
+    "[2, 4]"
+   ]
+  },
+  {
+   "text": "[[1, 2], [3, 4]][2]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[1, 2, 3][[true, false, true]]",
+   "results": [
+    "[1, 3]"
+   ]
+  },
+  {
+   "text": "1:4",
+   "results": [
+    "[1, 2, 3, 4]"
+   ]
+  },
+  {
+   "text": "4:-1:1",
+   "results": [
+    "[4, 3, 2, 1]"
+   ]
+  },
+  {
+   "text": "0:0.1:0.3",
+   "results": [
+    "[0, 0.1, 0.2, 0.3]"
+   ]
+  },
+  {
+   "text": "1:0",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "0:0.25:1",
+   "results": [
+    "[0, 0.25, 0.5, 0.75, 1]"
+   ]
+  },
+  {
+   "text": "range(1, 4)",
+   "results": [
+    "[1, 2, 3, 4]"
+   ]
+  },
+  {
+   "text": "range(1, 4, 0.5)",
+   "results": [
+    "[1, 1.5, 2, 2.5, 3, 3.5, 4]"
+   ]
+  },
+  {
+   "text": "range(1, 5, 2, false)",
+   "results": [
+    "[1, 3]"
+   ]
+  },
+  {
+   "text": "range(5, 1)",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "range(1, 4, false)",
+   "results": [
+    "[1, 2, 3]"
+   ]
+  },
+  {
+   "text": "sum(1, 2, 3)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "sum([1, 2, 3])",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "sum([])",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "sum()",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sum([1, 2], [3, 4])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sum([[1, 2], [3, 4]])",
+   "results": [
+    "10"
+   ]
+  },
+  {
+   "text": "sum([[1, 2], [3, 4]], 1)",
+   "results": [
+    "[4, 6]"
+   ]
+  },
+  {
+   "text": "sum([[1, 2], [3, 4]], 2)",
+   "results": [
+    "[3, 7]"
+   ]
+  },
+  {
+   "text": "sum(true, 2)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "prod([1, 2, 3, 4])",
+   "results": [
+    "24"
+   ]
+  },
+  {
+   "text": "prod([])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "prod([[1, 2], [3, 4]], 1)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "mean(2, 4)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "mean([1, 2, 3, 4])",
+   "results": [
+    "2.5"
+   ]
+  },
+  {
+   "text": "mean([])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "mean([[1, 2], [3, 4]], 2)",
+   "results": [
+    "[1.5, 3.5]"
+   ]
+  },
+  {
+   "text": "median([3, 1, 2, 4])",
+   "results": [
+    "2.5"
+   ]
+  },
+  {
+   "text": "median(3, 1, 2)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "median([1, NaN])",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "median([])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "min(3, 1, 2)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "max(3, 1, 2)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "max([1, 5, 3])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "max([])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "max(1, NaN, 3)",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "max(1, [5, 3])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "max([1, 2], [3, 4])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "max([[1, 5], [3, 2]], 1)",
+   "results": [
+    "[3, 5]"
+   ]
+  },
+  {
+   "text": "max([[1, 5], [3, 2]], 2)",
+   "results": [
+    "[5, 3]"
+   ]
+  },
+  {
+   "text": "min([[1, 2], [0, 9]])",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "min(3, true)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "std([1, 2, 3, 4])",
+   "results": [
+    "1.290994"
+   ]
+  },
+  {
+   "text": "std(5)",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "std([1, 2, 3, 4], \"uncorrected\")",
+   "results": [
+    "1.118034"
+   ]
+  },
+  {
+   "text": "std([[1, 2], [3, 4]], 1)",
+   "results": [
+    "[1.414214, 1.414214]"
+   ]
+  },
+  {
+   "text": "variance([1, 2, 3, 4])",
+   "results": [
+    "1.666667"
+   ]
+  },
+  {
+   "text": "variance([5])",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "variance([1, 2, 3, 4], \"biased\")",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "mode([1, 2, 2, 3, 3])",
+   "results": [
+    "[2, 3]"
+   ]
+  },
+  {
+   "text": "mode(1, 2, 2)",
+   "results": [
+    "[2]"
+   ]
+  },
+  {
+   "text": "mode([])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "mad([1, 2, 3, 4])",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "quantileSeq([1, 2, 3, 4], 0.5)",
+   "results": [
+    "2.5"
+   ]
+  },
+  {
+   "text": "quantileSeq([1, 2, 3, 4], [0.25, 0.75])",
+   "results": [
+    "[1.75, 3.25]"
+   ]
+  },
+  {
+   "text": "quantileSeq([4, 1, 3, 2], 3)",
+   "results": [
+    "[1.75, 2.5, 3.25]"
+   ]
+  },
+  {
+   "text": "quantileSeq([3, 1, 2], 0.5, true)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "cumsum([1, 2, 3])",
+   "results": [
+    "[1, 3, 6]"
+   ]
+  },
+  {
+   "text": "cumsum([])",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "cumsum([[1, 2], [3, 4]])",
+   "results": [
+    "[[1, 2], [4, 6]]"
+   ]
+  },
+  {
+   "text": "cumsum([[1, 2], [3, 4]], 2)",
+   "results": [
+    "[[1, 3], [3, 7]]"
+   ]
+  },
+  {
+   "text": "count([1, 2, 3])",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "count(5)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "size(5)",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "size([])",
+   "results": [
+    "[0]"
+   ]
+  },
+  {
+   "text": "size([[1, 2, 3], [4, 5, 6]])",
+   "results": [
+    "[2, 3]"
+   ]
+  },
+  {
+   "text": "transpose([[1, 2], [3, 4]])",
+   "results": [
+    "[[1, 3], [2, 4]]"
+   ]
+  },
+  {
+   "text": "transpose([1, 2])",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "transpose(5)",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "det([[1, 2], [3, 4]])",
+   "results": [
+    "-2"
+   ]
+  },
+  {
+   "text": "det([5])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "det([[5]])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "det([[2, 0, 1], [1, 3, 2], [1, 1, 1]])",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "det([[0, 1, 2], [1, 0, 3], [4, -3, 8]])",
+   "results": [
+    "-2"
+   ]
+  },
+  {
+   "text": "inv([[1, 2], [3, 4]])",
+   "results": [
+    "[[-2, 1], [1.5, -0.5]]"
+   ]
+  },
+  {
+   "text": "inv([2])",
+   "results": [
+    "[0.5]"
+   ]
+  },
+  {
+   "text": "inv(4)",
+   "results": [
+    "0.25"
+   ]
+  },
+  {
+   "text": "inv([[1, 2], [2, 4]])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "inv([[2, 0, 1], [1, 3, 2], [1, 1, 1]])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "trace([[1, 2], [3, 4]])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "trace([[1, 2], [3, 4], [5, 6]])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "diag([1, 2])",
+   "results": [
+    "[[1, 0], [0, 2]]"
+   ]
+  },
+  {
+   "text": "diag([[1, 2], [3, 4]])",
+   "results": [
+    "[1, 4]"
+   ]
+  },
+  {
+   "text": "identity(2)",
+   "results": [
+    "[[1, 0], [0, 1]]"
+   ]
+  },
+  {
+   "text": "identity(2, 3)",
+   "results": [
+    "[[1, 0, 0], [0, 1, 0]]"
+   ]
+  },
+  {
+   "text": "identity([2])",
+   "results": [
+    "[[1, 0], [0, 1]]"
+   ]
+  },
+  {
+   "text": "zeros(2)",
+   "results": [
+    "[0, 0]"
+   ]
+  },
+  {
+   "text": "zeros(2, 3)",
+   "results": [
+    "[[0, 0, 0], [0, 0, 0]]"
+   ]
+  },
+  {
+   "text": "zeros()",
+   "results": [
+    "[]"
+   ]
+  },
+  {
+   "text": "ones([2, 2])",
+   "results": [
+    "[[1, 1], [1, 1]]"
+   ]
+  },
+  {
+   "text": "ones(2, 0)",
+   "results": [
+    "[[], []]"
+   ]
+  },
+  {
+   "text": "concat([1, 2], [3])",
+   "results": [
+    "[1, 2, 3]"
+   ]
+  },
+  {
+   "text": "concat([[1, 2]], [[3, 4]])",
+   "results": [
+    "[[1, 2, 3, 4]]"
+   ]
+  },
+  {
+   "text": "concat([[1, 2]], [[3, 4]], 1)",
+   "results": [
+    "[[1, 2], [3, 4]]"
+   ]
+  },
+  {
+   "text": "flatten([[1, 2], [3, 4]])",
+   "results": [
+    "[1, 2, 3, 4]"
+   ]
+  },
+  {
+   "text": "sort([3, 1, 2])",
+   "results": [
+    "[1, 2, 3]"
+   ]
+  },
+  {
+   "text": "sort([3, 1, 2], \"desc\")",
+   "results": [
+    "[3, 2, 1]"
+   ]
+  },
+  {
+   "text": "sort([[3, 1], [2, 4]])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "dot([1, 2], [3, 4])",
+   "results": [
+    "11"
+   ]
+  },
+  {
+   "text": "dot([[1], [2]], [[3], [4]])",
+   "results": [
+    "11"
+   ]
+  },
+  {
+   "text": "cross([1, 0, 0], [0, 1, 0])",
+   "results": [
+    "[0, 0, 1]"
+   ]
+  },
+  {
+   "text": "cross([1, 2], [3, 4])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "norm([3, 4])",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "norm(-5)",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "norm([1, -2, 3], 1)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "norm([1, -2, 3], Infinity)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "norm([[1, 2], [3, 4]])",
+   "results": [
+    "5.464986"
+   ]
+  },
+  {
+   "text": "norm([[1, 2], [3, 4]], \"fro\")",
+   "results": [
+    "5.477226"
+   ]
+  },
+  {
+   "text": "norm([[1, 2], [3, 4]], 1)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "norm([[1, 2], [3, 4]], Infinity)",
+   "results": [
+    "7"
+   ]
+  },
+  {
+   "text": "abs([-1, 2])",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "sqrt([4, 9])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "round([1.234, 5.678], 1)",
+   "results": [
+    "[1.2, 5.7]"
+   ]
+  },
+  {
+   "text": "floor([0.5, 1.5])",
+   "results": [
+    "[0, 1]"
+   ]
+  },
+  {
+   "text": "factorial([3, 4])",
+   "results": [
+    "[6, 24]"
+   ]
+  },
+  {
+   "text": "log10([10, 100])",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "unaryMinus(3)",
+   "results": [
+    "-3"
+   ]
+  },
+  {
+   "text": "add(1, 2, 3)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "multiply(2, 3, 4)",
+   "results": [
+    "24"
+   ]
+  },
+  {
+   "text": "subtract(5, 2)",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "divide(1, 4)",
+   "results": [
+    "0.25"
+   ]
+  },
+  {
+   "text": "pow(2, 8)",
+   "results": [
+    "256"
+   ]
+  },
+  {
+   "text": "number(\"12\")",
+   "results": [
+    "12"
+   ]
+  },
+  {
+   "text": "number(true)",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "log([1, 10], 10)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "f(x) = x^2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sqrt",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "x",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "ans",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "above",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "5 to cm",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "\"abc\"",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "\"5\" + 1",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "{a: 1}",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "a.b",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sqrt(4)(2)",
+   "results": [
+    "4"
+   ]
+  },
+  {
+   "text": "2(3)",
+   "results": [
+    "6"
+   ]
+  },
+  {
+   "text": "(1 + 2)(3 + 4)",
+   "results": [
+    "21"
+   ]
+  },
+  {
+   "text": "2 pi",
+   "results": [
+    "6.283185"
+   ]
+  },
+  {
+   "text": "1/2 pi",
+   "results": [
+    "1.570796"
+   ]
+  },
+  {
+   "text": "1/2(3)",
+   "results": [
+    "1.5"
+   ]
+  },
+  {
+   "text": "8 / 2 (1 + 1)",
+   "results": [
+    "8"
+   ]
+  },
+  {
+   "text": "-1/2 pi",
+   "results": [
+    "-1.570796"
+   ]
+  },
+  {
+   "text": "2 ^ 1/2",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "3 + 4 * 2 / (1 - 5) ^ 2 ^ 3",
+   "results": [
+    "3.000122"
+   ]
+  },
+  {
+   "text": "((((1))))",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "1 +",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "* 5",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "()",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "(1)(2)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "2 e",
+   "results": [
+    "5.436564"
+   ]
+  },
+  {
+   "text": "2e",
+   "results": [
+    "5.436564"
+   ]
+  },
+  {
+   "text": "2e+",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1.2.3",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "5 in",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "# just a comment",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "   ",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1 # one",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "x # = 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1; 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "a = b = 3",
+   "results": [
+    "3"
+   ]
+  },
+  {
+   "text": "sqrt(4) = 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "f(1) = 2",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "Comprar 2 kg de harina",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "How many weeks in a month?",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "Meeting at 10:30",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "10:30",
+   "results": [
+    "[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]"
+   ]
+  },
+  {
+   "text": "2024-01-15",
+   "results": [
+    "2,008"
+   ]
+  },
+  {
+   "text": "- [ ] buy milk",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "1. Milk",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "50% of 20",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "ceil(min(false))",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "min(false, -1)",
+   "results": [
+    "-1"
+   ]
+  },
+  {
+   "text": "max([true, false]) + 0",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "min([true, 0.5])",
+   "results": [
+    "0.5"
+   ]
+  },
+  {
+   "text": "median(true, 3)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "median(-0.75, false, 8)",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "false'",
+   "results": [
+    "0"
+   ]
+  },
+  {
+   "text": "[true, 2]'",
+   "results": [
+    "[1, 2]"
+   ]
+  },
+  {
+   "text": "\"5\"'",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "null'",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "isPrime(4.5) + 0",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "isPrime(NaN) + 0",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "sign(NaN)",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "~[true, 2]",
+   "results": [
+    "[-2, -3]"
+   ]
+  },
+  {
+   "text": "norm(3, 2)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sort([true, 0.5])",
+   "results": [
+    "[0.5, true]"
+   ]
+  },
+  {
+   "text": "min([1, 2], true)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sum([[1, 2], [3, 4]], true)",
+   "results": [
+    "[3, 7]"
+   ]
+  },
+  {
+   "text": "max([[1, 2], [3, 4]], \"1\")",
+   "results": [
+    "[2, 4]"
+   ]
+  },
+  {
+   "text": "min([[0.25, pi], [7, 1]], false)",
+   "results": [
+    "[0.25, 1]"
+   ]
+  },
+  {
+   "text": "cumsum([[1, 2], [3, 4]], true)",
+   "results": [
+    "[[1, 3], [3, 7]]"
+   ]
+  },
+  {
+   "text": "max([[NaN, 1], [2, 3]], 1)",
+   "results": [
+    "[2, 3]"
+   ]
+  },
+  {
+   "text": "-[[1.5, 0], [0, -2]]",
+   "results": [
+    "[[-1.5, 0], [0, 2]]"
+   ]
+  },
+  {
+   "text": "-0",
+   "results": [
+    "-0"
+   ]
+  },
+  {
+   "text": "trace(true) | 7",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "count(false)",
+   "results": [
+    "5"
+   ]
+  },
+  {
+   "text": "count(12)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "mode(true, 1, \"1\", 1)",
+   "results": [
+    "[1]"
+   ]
+  },
+  {
+   "text": "mode(true, true, 1)",
+   "results": [
+    "[true]"
+   ]
+  },
+  {
+   "text": "sum(true)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "sum(false, 2)",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "prod(true)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "nthRoot(100, [2, 10])",
+   "results": [
+    "[10, 1.584893]"
+   ]
+  },
+  {
+   "text": "round(1.2345, [1, 2])",
+   "results": [
+    "[1.2, 1.23]"
+   ]
+  },
+  {
+   "text": "round([1.25, 2.5], [1, 0])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "floor(1.25, [1])",
+   "results": [
+    "[1.2]"
+   ]
+  },
+  {
+   "text": "gcd([4, 6, 8])",
+   "results": [
+    "2"
+   ]
+  },
+  {
+   "text": "gcd([4])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "lcm([4, 6])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "dot([], [])",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "det([])",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "det([[]])",
+   "results": [
+    "1"
+   ]
+  },
+  {
+   "text": "det(false)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "inv([2])",
+   "results": [
+    "[0.5]"
+   ]
+  },
+  {
+   "text": "10 / [false]",
+   "results": [
+    "[∞]"
+   ]
+  },
+  {
+   "text": "[1, 2] / [2]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[2] and 0",
+   "results": [
+    "[0]"
+   ]
+  },
+  {
+   "text": "0 and [2]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[0, 2] and false",
+   "results": [
+    "[0, 0]"
+   ]
+  },
+  {
+   "text": "[] + [1]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "[[]] + [1]",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "NaN ^ 0.5",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "(-2) ^ NaN",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "NaN ^ 2",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "1 ^ Infinity",
+   "results": [
+    "NaN"
+   ]
+  },
+  {
+   "text": "and(3 < e)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "(0x10)% and (3 < e)",
+   "results": [
+    "16"
+   ]
+  },
+  {
+   "text": "and(1)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "0 << [1e-5, 0.1]",
+   "results": [
+    "[0, 0]"
+   ]
+  },
+  {
+   "text": "[1e-5, 100] << 0",
+   "results": [
+    "[1E-5, 100]"
+   ]
+  },
+  {
+   "text": "quantileSeq([false, false, true], 0)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "quantileSeq([1, 2, 3, 4], 3)",
+   "results": [
+    "[1.75, 2.5, 3.25]"
+   ]
+  },
+  {
+   "text": "gamma(0.3)",
+   "results": [
+    "2.991569"
+   ]
+  },
+  {
+   "text": "gamma(-1.5)",
+   "results": [
+    "2.363272"
+   ]
+  },
+  {
+   "text": "gamma(90.5)",
+   "results": [
+    "1.5639085E137"
+   ]
+  },
+  {
+   "text": "4.5!",
+   "results": [
+    "52.342778"
+   ]
+  },
+  {
+   "text": "cumsum([1, 2], 1, 2)",
+   "results": [
+    ""
+   ]
+  },
+  {
+   "text": "std([2, 7], \"biased\")",
+   "results": [
+    "2.041241"
+   ]
+  }
+ ]
+}

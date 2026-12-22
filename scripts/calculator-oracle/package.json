@@ -1,0 +1,9 @@
+{
+  "name": "calculator-oracle",
+  "private": true,
+  "description": "Expected results for the note calculator tests, computed by mathjs like notepadcalculator.com.",
+  "type": "module",
+  "dependencies": {
+    "mathjs": "15.0.0"
+  }
+}

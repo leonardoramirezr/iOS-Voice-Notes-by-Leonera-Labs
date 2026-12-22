@@ -9,6 +9,11 @@ let package = Package(
     ],
     targets: [
         .target(name: "VoiceNotesCore"),
-        .testTarget(name: "VoiceNotesCoreTests", dependencies: ["VoiceNotesCore"]),
+        .testTarget(
+            name: "VoiceNotesCoreTests",
+            dependencies: ["VoiceNotesCore"],
+            // calculator-cases.json: expected results from mathjs, see scripts/calculator-oracle.
+            resources: [.copy("Resources")]
+        ),
     ]
 )

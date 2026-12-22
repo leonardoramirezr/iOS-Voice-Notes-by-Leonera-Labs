@@ -4,6 +4,9 @@ import Foundation
 public enum SystemTags {
     public static let pinned = "pinned"
     public static let markdown = "markdown"
+    /// Calculator mode of one note, kept with the note like the official app keeps "markdown". Other
+    /// Simplenote apps ignore system tags they do not know, and keep them.
+    public static let calculator = "calculator"
     public static let emptyList = "[]"
 
     public static func decode(_ json: String?) -> [String] {
