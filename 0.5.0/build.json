@@ -1,0 +1,16 @@
+{
+  "branch": "main",
+  "build_number": "21",
+  "bundle_id": "com.leonardoramirezr.voicenotesbyleoneralabs",
+  "channel": "stable",
+  "created_at": "2026-12-22T14:51:03Z",
+  "devices": "2",
+  "ipa": "VoiceNotes.ipa",
+  "repo": "leonardoramirezr/iOS-Voice-Notes-by-Leonera-Labs",
+  "run_id": "51085587292",
+  "run_number": "21",
+  "sha": "fc0be3ba7cda2c0fc12fb8bc3e62ab97752225ba",
+  "tag": "0.5.0",
+  "title": "Voice Notes by Leonera Labs",
+  "version": "0.5.0"
+}

@@ -1,0 +1,16 @@
+{
+  "branch": "claude/nice-franklin-tm5hr9",
+  "build_number": "17",
+  "bundle_id": "com.leonardoramirezr.voicenotesbyleoneralabs",
+  "channel": "branch",
+  "created_at": "2026-12-20T08:56:26Z",
+  "devices": "2",
+  "ipa": "VoiceNotes.ipa",
+  "repo": "leonardoramirezr/iOS-Voice-Notes-by-Leonera-Labs",
+  "run_id": "50604314579",
+  "run_number": "17",
+  "sha": "830f8a6bb99fb762b26342305046558b0558561f",
+  "tag": "build-17-830f8a6",
+  "title": "Voice Notes by Leonera Labs",
+  "version": "0.4.0"
+}
